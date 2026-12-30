@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Strict 6-color palette — no extra hues */
+  --color-bg: #0E0D0B;
+  --color-surface: #181613;
+  --color-line: #2E2A24;
+  --color-ink: #EDE6D8;
+  --color-ink-muted: #9C9486;
+  --color-accent: #E8931A;
+
+  /* Fonts injected via next/font/google on <html> */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", sans-serif;
+
+  /* Architectural sharp geometry */
+  --radius-none: 0px;
+}
+
+:root {
+  color-scheme: dark;
+  --color-bg: #0E0D0B;
+  --color-surface: #181613;
+  --color-line: #2E2A24;
+  --color-ink: #EDE6D8;
+  --color-ink-muted: #9C9486;
+  --color-accent: #E8931A;
+
+  /* 8px base spacing tokens */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+  --space-16: 128px;
+  --space-20: 160px;
+
+  /* Fluid editorial type scale */
+  --text-hero: clamp(2.625rem, 1.35rem + 5.2vw, 6.25rem);
+  --text-display: clamp(2.125rem, 1.2rem + 3.6vw, 4.5rem);
+  --text-h2: clamp(1.75rem, 1.25rem + 2vw, 3.125rem);
+  --text-h3: clamp(1.375rem, 1.15rem + 0.85vw, 1.9375rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-body: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
+  --text-meta: 0.75rem;
+  --text-index: clamp(1.375rem, 1.05rem + 1.3vw, 2.375rem);
+
+  /* Layout metrics */
+  --header-height: 72px;
+  --page-gutter: clamp(16px, 4vw, 64px);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 64px;
+    --page-gutter: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  :root {
+    --page-gutter: 16px;
+  }
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.62;
+  overflow-x: clip;
+  min-height: 100svh;
+  position: relative;
+}
+
+/* Subtle mineral paper grain using only monochrome ink noise — zero extra hues */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 0.93;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.text-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.text-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.text-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.text-lead {
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.text-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.text-meta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-index {
+  font-family: var(--font-display);
+  font-size: var(--text-index);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container matching 12-col laptop / 8-col tablet / 4-col mobile */
+.studio-container {
+  width: 100%;
+  max-width: 1480px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* Editorial asymmetric grid system */
+.studio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .studio-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .studio-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .studio-grid {
+    column-gap: 32px;
+  }
+}
+
+/* Selection styling strictly in palette */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-muted);
+}
+
+/* Hairline editorial underline link */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 600;
+  padding: 12px 20px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Reduced motion discipline */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Aspect-ratio helper classes for clean Tailwind/CSS control */
+.ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.ratio-16-10 {
+  aspect-ratio: 16 / 10;
+}
+
+.ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.ratio-3-2 {
+  aspect-ratio: 3 / 2;
+}
+
+.ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+/* Editorial anchor offset for sticky header */
+section[id],
+article[id] {
+  scroll-margin-top: calc(var(--header-height) + 32px);
+}
+
+/* Hide scrollbars cleanly where horizontal nav rails exist */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Solid editorial progress animation for form loading */
+@keyframes indeterminate-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminate-bar 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Tactile subtle error shake for invalid form field feedback */
+@keyframes subtle-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-nudge {
+  animation: subtle-nudge 0.28s ease-in-out;
+}
+
+/* Crisp editorial crossfade for interactive previews & node switching */
+@keyframes editorial-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-enter {
+  animation: editorial-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth hero staggered settle (keeps text readable immediately on SSR) */
+@keyframes hero-settle {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-settle {
+  animation: hero-settle 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slow ambient dash flow along system loop border */
+@keyframes loop-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+.animate-loop-flow {
+  animation: loop-flow 9s linear infinite;
+}
